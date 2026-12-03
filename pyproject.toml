@@ -17,3 +17,6 @@ career-os = "career_os:main"
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.vercel]
+entrypoint = "app.main:app"

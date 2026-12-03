@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompassOS — Personal AI Career Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 19 21 12 17 5 21 12 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">CompassOS</div>
+          <div class="brand-sub">Career Companion · v1</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">WORKSPACE</div>
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-view="command">
+          <span class="nav-icon">⌘</span>
+          <span>Command Center</span>
+          <span class="nav-badge" id="nav-proposal-badge" hidden>1</span>
+        </button>
+        <button class="nav-item" data-view="roadmap">
+          <span class="nav-icon">◈</span>
+          <span>Roadmap Canvas</span>
+          <span class="nav-meta">Block 2</span>
+        </button>
+        <button class="nav-item" data-view="studio">
+          <span class="nav-icon">◧</span>
+          <span>Build Studio</span>
+          <span class="nav-meta">Block 4</span>
+        </button>
+        <button class="nav-item" data-view="opportunities">
+          <span class="nav-icon">◎</span>
+          <span>Opportunity Radar</span>
+          <span class="nav-meta">Block 5</span>
+        </button>
+        <button class="nav-item" data-view="traces">
+          <span class="nav-icon">✦</span>
+          <span>AI Agent Trace</span>
+          <span class="nav-meta">Block 8</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">STUDENT PRESETS</div>
+      <div class="preset-switcher">
+        <button class="preset-btn" id="btn-preset-aarav" title="2nd-Year CS Student targeting first internship">
+          <span class="preset-dot dot-indigo"></span>
+          <div class="preset-text">
+            <strong>Aarav Mehta</strong>
+            <span>B.Tech CS · Internship</span>
+          </div>
+        </button>
+        <button class="preset-btn" id="btn-preset-diya" title="Class 12 Student choosing stream & degree">
+          <span class="preset-dot dot-emerald"></span>
+          <div class="preset-text">
+            <strong>Diya Sharma</strong>
+            <span>Class 12 · Stream Fit</span>
+          </div>
+        </button>
+        <button class="preset-btn preset-onboard" id="btn-open-onboarding">
+          <span class="preset-dot dot-amber">+</span>
+          <div class="preset-text">
+            <strong>New Student Intake</strong>
+            <span>Live AI Diagnostic</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn-ghost full-width" id="btn-open-settings">
+          <span id="engine-status-dot" class="status-dot offline"></span>
+          <span id="engine-status-text">Configure Gemini Key</span>
+        </button>
+        <div class="shortcut-hint">Press <kbd>Ctrl</kbd>+<kbd>K</kbd> for actions</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <!-- Top Telemetry & Demo Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="student-pill">
+            <span class="avatar-badge" id="top-avatar">AM</span>
+            <div>
+              <div class="student-pill-name" id="top-student-name">Aarav Mehta</div>
+              <div class="student-pill-meta" id="top-student-meta">Week 1 · 12h/wk · AI &amp; Backend</div>
+            </div>
+          </div>
+          <div class="north-star-chip" id="top-north-star">
+            <span class="ns-label">NORTH STAR</span>
+            <span class="ns-text" id="top-north-star-text">Loading...</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn-demo" id="btn-advance-week" title="Simulate completing current sprint and watch Block 8 adapt">
+            <span>⏩</span>
+            <span>Simulate Next Week</span>
+          </button>
+          <button class="btn-secondary" id="btn-trigger-replan" title="Ask Block 8 Weekly Re-Planner to evaluate current progress">
+            <span>↻</span>
+            <span>Run Re-Planner</span>
+          </button>
+          <button class="btn-primary" id="btn-toggle-copilot">
+            <span>✦</span>
+            <span>AI Companion</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active View Container -->
+      <main class="workspace" id="workspace">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+
+    <!-- Persistent AI Companion Co-Pilot Drawer -->
+    <aside class="copilot-drawer open" id="copilot-drawer">
+      <div class="copilot-header">
+        <div class="copilot-title-wrap">
+          <div class="copilot-pulse"></div>
+          <div>
+            <div class="copilot-title">Block 8 · Career Co-Pilot</div>
+            <div class="copilot-sub" id="copilot-mode-label">State-aware AI companion</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="btn-close-copilot" title="Collapse drawer">✕</button>
+      </div>
+
+      <div class="copilot-context-strip" id="copilot-context-strip">
+        <!-- Live snapshot chips -->
+      </div>
+
+      <div class="copilot-messages" id="copilot-messages">
+        <!-- Chat messages rendered by JS -->
+      </div>
+
+      <div class="copilot-suggestions">
+        <button class="quick-chip" data-prompt="Should I join the urgent buildathon or focus on my project first?">Buildathon vs Project?</button>
+        <button class="quick-chip" data-prompt="What is my single biggest skill bottleneck right now?">Biggest bottleneck?</button>
+        <button class="quick-chip" data-prompt="Should I switch my career track?">Switch track?</button>
+      </div>
+
+      <form class="copilot-input-bar" id="copilot-form">
+        <input
+          type="text"
+          id="copilot-input"
+          placeholder="Ask using your live roadmap & deadlines..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn-send" id="copilot-send-btn">Send</button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Modal: Onboarding Diagnostic -->
+  <div class="modal-backdrop hidden" id="modal-onboarding">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">BLOCK 1 + BLOCK 8 · DIAGNOSTIC PROFILER</span>
+          <h2>Calibrate a New Student Journey</h2>
+        </div>
+        <button class="icon-btn" data-close-modal="modal-onboarding">✕</button>
+      </div>
+      <form id="onboarding-form" class="modal-body">
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Student Name</span>
+            <input type="text" name="name" placeholder="e.g. Rohan Verma" required />
+          </label>
+          <label class="field">
+            <span>Current Stage</span>
+            <select name="stage">
+              <option value="Class 10 Student">Class 10 Student (Stream Selection)</option>
+              <option value="Class 12 Student">Class 12 Student (Degree &amp; Path)</option>
+              <option value="1st/2nd-Year College CS" selected>1st/2nd-Year College CS</option>
+              <option value="3rd-Year College Student">3rd-Year College Student</option>
+              <option value="Non-CS Switching to Tech">Non-CS Switching to Tech</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Target Goal (Optional)</span>
+            <input type="text" name="goal_hint" placeholder="e.g. First AI/SWE internship in 4 months" />
+          </label>
+          <label class="field">
+            <span>Weekly Hours Available: <strong id="hours-val">12</strong>h/wk</span>
+            <input type="range" name="weekly_hours" min="4" max="30" value="12" id="hours-slider" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Your Current Skills, Confusion, or Resume Snippet</span>
+          <textarea name="raw_bio" rows="4" required placeholder="e.g. I know basic Python and HTML/CSS, built a calculator, feel overwhelmed by 100 YouTube roadmaps. I want to build real AI projects and win a hackathon or land an internship."></textarea>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="modal-onboarding">Cancel</button>
+          <button type="submit" class="btn-primary" id="btn-submit-onboarding">Run AI Diagnostic &amp; Build Career OS</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Gemini API Key Settings -->
+  <div class="modal-backdrop hidden" id="modal-settings">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">AI ENGINE CONFIGURATION</span>
+          <h2>Gemini 2.5 Flash Connection</h2>
+        </div>
+        <button class="icon-btn" data-close-modal="modal-settings">✕</button>
+      </div>
+      <form id="settings-form" class="modal-body">
+        <p class="muted-copy">
+          CompassOS runs real structured-output multi-agent orchestration via <strong>Google Gemini 2.5 Flash</strong> when an API key is set, and transparently falls back to its deterministic career engine when offline.
+        </p>
+        <label class="field">
+          <span>GEMINI_API_KEY</span>
+          <input type="password" id="gemini-key-input" placeholder="AIza... (leave empty for deterministic fallback)" />
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="modal-settings">Close</button>
+          <button type="submit" class="btn-primary">Save Engine Mode</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Command Palette (Ctrl+K) -->
+  <div class="modal-backdrop hidden" id="modal-cmd">
+    <div class="modal-card cmd-card">
+      <input type="text" id="cmd-search" placeholder="Type a command... (e.g. roadmap, advance week, project, trace)" autocomplete="off" />
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
