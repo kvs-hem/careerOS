@@ -1,0 +1,19 @@
+[project]
+name = "career-os"
+version = "0.1.0"
+description = "CompassOS — Personal AI Career Companion prototype"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.165.1",
+    "google-genai>=3.7.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+career-os = "career_os:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
